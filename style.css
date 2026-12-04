@@ -8,7 +8,7 @@ nav .btn{padding:9px 16px;font-size:14px}
 .hero{position:relative;overflow:hidden;background:radial-gradient(600px 400px at 90% 10%,rgba(198,242,78,.35),transparent 60%),radial-gradient(500px 400px at 0% 90%,rgba(18,183,106,.12),transparent 60%),#FAFCF7}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:56px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #E3E8EF;font-weight:700;font-size:12px;letter-spacing:.08em;color:#12B76A}.dot{width:7px;height:7px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 4px rgba(18,183,106,.15)}
-.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:900;margin:16px 0 14px}.hero h1 span{background:linear-gradient(90deg,#12B76A,#7BC41B);-webkit-background-clip:text;color:transparent}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:900;margin:16px 0 14px}.hero h1 .nw{white-space:nowrap;font-weight:inherit}.hero h1 .sw-ic{width:.62em;height:.62em;color:#12B76A;vertical-align:-.06em;margin-left:.18em}.hero h1 span{background:linear-gradient(90deg,#12B76A,#7BC41B);-webkit-background-clip:text;color:transparent}
 .lead{color:#5B6678;font-size:17px;max-width:500px}.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .ticks{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:#5B6678;font-weight:600}.ticks span:before{content:"✓ ";color:#12B76A;font-weight:800}
 .scene{position:relative;height:440px;display:flex;align-items:center;justify-content:center}
