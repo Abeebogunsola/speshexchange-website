@@ -80,7 +80,9 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
 <li>Tap <b>Claim on WhatsApp</b> and send us your win code.</li>
 <li>Your bonus is added when you complete your next trade with Spesh.</li>
 <li>The ₦10,000 jackpot is paid by bank transfer or data, your choice.</li>
-<li>One spin per phone. Codes are checked; duplicate or edited codes are not valid.</li>
+<li>One spin per phone, whatever browser you use. We use a one-way device code (no personal details) to check this.</li>
+<li>Every win code is recorded by Spesh. Codes we don&rsquo;t have on record are not valid. One prize per WhatsApp number.</li>
+<li>Prizes are limited. Once a prize runs out, it can no longer be won.</li>
 <li>Your name or nickname is optional and only helps us greet you.</li>
 <li>Bonuses apply to trades of <b>$100 and above</b>. Promo runs 25 December 2026 (12:00 AM) to 1 January 2027 (11:59 PM), Lagos time.</li></ul></div>
 </main>
@@ -108,7 +110,7 @@ var P=[
  {l:'₦4,000',t:'₦4,000 bonus',d:'on your next trade',w:12,c:'#0B3D2A',k:'#F6E3A1'},
  {l:'₦5,000',t:'₦5,000 bonus',d:'on your next trade',w:8,c:'#1A1D24',k:'#F6E3A1'},
  {l:'₦10,000',t:'₦10,000 jackpot',d:'paid by bank transfer or data',w:5,c:'url(#jg)',k:'#07090D'}];
-var LOG='https://script.google.com/macros/s/AKfycbzBcE46EUyhSAOP6Q2ErysxQ7L90387QyTe5xdePpDiI2bYpl7PXaXPe1cYOG-Zl7zxJQ/exec';/* Google Apps Script web app URL goes here */
+var LOG='https://script.google.com/macros/s/AKfycbxlO0cirKwGCO_VkXy8u1bU08HIb1j4Kd09RYl_P-6mp4njv8GyRZS5hrQWZwLktBGInw/exec';/* Google Apps Script web app URL goes here */
 var N=P.length,S=360/N,KEY='spx_spin_xmas26',END=new Date('2027-01-01T23:59:59+01:00'),START=new Date('2026-12-25T00:00:00+01:00');
 var W=document.getElementById('wheel'),ns='http://www.w3.org/2000/svg',h='<defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E3A1"/><stop offset=".55" stop-color="#D4A23C"/><stop offset="1" stop-color="#9C7020"/></linearGradient></defs>';
 function pt(a,r){a=(a-90)*Math.PI/180;return [r*Math.cos(a),r*Math.sin(a)]}
@@ -125,23 +127,32 @@ function show(r){var p=P[r.i];document.getElementById('pz').innerHTML='You won <
  var msg='Hi Spesh, I won '+p.t+' ('+p.d+') on the Festive Spin & Win. My code is '+r.c+'. I understand it applies to a trade of $100 and above.';
  var cl=document.getElementById('claim'),nm=document.getElementById('nm');nm.value=r.n||'';
  cl.onclick=function(){var n=nm.value.trim().slice(0,40);r.n=n;store(KEY,r);var m=(n?'Hi Spesh, this is '+n+'. ':'Hi Spesh, ')+msg.replace(/^Hi Spesh, /,'');cl.href='https://wa.me/2348163599545?text='+encodeURIComponent(m);
-  if(LOG&&!r.logged){try{var ok=navigator.sendBeacon(LOG,new Blob([JSON.stringify({name:n,prize:r.i,code:r.c})],{type:'text/plain'}));if(ok){r.logged=1;store(KEY,r)}}catch(e){}}};
+  if(LOG&&!r.logged){try{var ok=navigator.sendBeacon(LOG,new Blob([JSON.stringify({action:'claim',name:n,code:r.c})],{type:'text/plain'}));if(ok){r.logged=1;store(KEY,r)}}catch(e){}}};
  cl.href='https://wa.me/2348163599545?text='+encodeURIComponent(msg);ov.classList.add('on')}
 function used(r){go.disabled=true;go.textContent='YOU HAVE SPUN';nt.innerHTML='<a href="#" id="sh" style="color:#C6F24E;font-weight:700">View your prize &amp; claim it</a>';document.getElementById('sh').onclick=function(e){e.preventDefault();show(r)}}
 var prev=store(KEY);if(prev&&prev.c){used(prev);var rot=-(prev.i*S+S/2);W.style.transition='none';W.style.transform='rotate('+rot+'deg)'}
-var PAUSED=true;
+else if(prev&&prev.u){go.disabled=true;go.textContent='ALREADY SPUN';nt.innerHTML='This phone has already spun. It&rsquo;s one spin per phone.'}
+var PAUSED=false;
 if(PAUSED){go.disabled=true;go.textContent='BACK SHORTLY';var pb=document.createElement('div');pb.className='soon';pb.innerHTML='<b>Spin &amp; Win is getting a quick upgrade.</b><p>The wheel will be back shortly. Already won? Your code is still valid, claim it on WhatsApp.</p>';nt.parentNode.insertBefore(pb,nt);if(!(prev&&prev.c))nt.textContent='Save our number: +234 816 359 9545';return}
 var now=new Date();
 if(now>END){go.disabled=true;go.textContent='PROMO ENDED';nt.textContent='Thanks for playing. Watch our status for the next promo.'}
-else if(now<START&&!(prev&&prev.c)){go.disabled=true;go.textContent='OPENS 25 DECEMBER';
+else if(now<START&&!(prev&&(prev.c||prev.u))){go.disabled=true;go.textContent='OPENS 25 DECEMBER';
  var box=document.createElement('div');box.className='soon';box.innerHTML='<b>The wheel opens on 25 December, 12:00 AM.</b><div class="cd" id="cdn"></div><p>Get your coins or gift cards ready now. Trades of <b>$100 and above</b> qualify for your bonus.</p>';
  nt.parentNode.insertBefore(box,nt);nt.textContent='Save our number: +234 816 359 9545';
  var cdn=document.getElementById('cdn');(function tick(){var ms=START-new Date();if(ms<=0){location.reload();return}var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
  cdn.innerHTML=[[d,'days'],[h,'hrs'],[m,'mins'],[sec,'secs']].map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>'}).join('');setTimeout(tick,1000)})()}
-go.onclick=function(){if(go.disabled||new Date()<START||new Date()>END)return;go.disabled=true;go.textContent='SPINNING…';
- var i=pick(),r={i:i,c:code(),t:Date.now()},jit=(Math.random()-.5)*S*.6,deg=360*6-(i*S+S/2)+jit;
- W.style.transform='rotate('+deg+'deg)';store(KEY,r);
- setTimeout(function(){used(r);show(r);confetti()},5400)};
+async function devId(){var ip='';try{var c=new AbortController();setTimeout(function(){c.abort()},3500);var j=await (await fetch('https://api.ipify.org?format=json',{signal:c.signal,cache:'no-store'})).json();ip=j.ip||''}catch(e){}
+ var a=[Math.min(screen.width,screen.height),Math.max(screen.width,screen.height),Math.round((window.devicePixelRatio||1)*100),(Intl.DateTimeFormat().resolvedOptions().timeZone||''),(navigator.language||'').slice(0,2).toLowerCase(),/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':/Android/.test(navigator.userAgent)?'android':'other',navigator.maxTouchPoints||0,screen.colorDepth||0,ip].join('|');
+ var h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('spesh26|'+a));return Array.from(new Uint8Array(h)).slice(0,16).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+function done(t,m){go.disabled=true;go.textContent=t;nt.innerHTML=m}
+go.onclick=async function(){if(go.disabled||new Date()<START||new Date()>END)return;go.disabled=true;go.textContent='CHECKING…';
+ var res;try{var dev=await devId();var rq=await fetch(LOG,{method:'POST',body:JSON.stringify({action:'spin',device:dev})});res=await rq.json()}catch(e){res={status:'error'}}
+ if(res.status==='ok'){go.textContent='SPINNING…';var i=res.prize,r={i:i,c:res.code,t:Date.now()},jit=(Math.random()-.5)*S*.6,deg=360*6-(i*S+S/2)+jit;
+  W.style.transform='rotate('+deg+'deg)';store(KEY,r);setTimeout(function(){used(r);show(r);confetti()},5400)}
+ else if(res.status==='used'){store(KEY,{u:1});done('ALREADY SPUN','This phone has already spun. It&rsquo;s one spin per phone. Questions? Chat us on WhatsApp: +234 816 359 9545')}
+ else if(res.status==='soon'){done('OPENS 25 DECEMBER','The wheel opens on 25 December, 12:00 AM.')}
+ else if(res.status==='ended'){done('PROMO ENDED','Thanks for playing. Watch our status for the next promo.')}
+ else{go.disabled=false;go.textContent='SPIN THE WHEEL';nt.textContent='Couldn\u2019t reach the wheel. Check your connection and try again.'}};
 document.getElementById('cl').onclick=function(){ov.classList.remove('on')};
 function confetti(){var c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;var cs=['#F6E3A1','#E2B857','#6B0F1A','#0F5132','#fff'],ps=[];
  for(var i=0;i<140;i++)ps.push({x:c.width/2,y:c.height/2.4,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,r:Math.random()*6+3,c:cs[i%5],a:Math.random()*6});
