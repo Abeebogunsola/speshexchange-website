@@ -129,6 +129,8 @@ function show(r){var p=P[r.i];document.getElementById('pz').innerHTML='You won <
  cl.href='https://wa.me/2348163599545?text='+encodeURIComponent(msg);ov.classList.add('on')}
 function used(r){go.disabled=true;go.textContent='YOU HAVE SPUN';nt.innerHTML='<a href="#" id="sh" style="color:#C6F24E;font-weight:700">View your prize &amp; claim it</a>';document.getElementById('sh').onclick=function(e){e.preventDefault();show(r)}}
 var prev=store(KEY);if(prev&&prev.c){used(prev);var rot=-(prev.i*S+S/2);W.style.transition='none';W.style.transform='rotate('+rot+'deg)'}
+var PAUSED=true;
+if(PAUSED){go.disabled=true;go.textContent='BACK SHORTLY';var pb=document.createElement('div');pb.className='soon';pb.innerHTML='<b>Spin &amp; Win is getting a quick upgrade.</b><p>The wheel will be back shortly. Already won? Your code is still valid, claim it on WhatsApp.</p>';nt.parentNode.insertBefore(pb,nt);if(!(prev&&prev.c))nt.textContent='Save our number: +234 816 359 9545';return}
 var now=new Date();
 if(now>END){go.disabled=true;go.textContent='PROMO ENDED';nt.textContent='Thanks for playing. Watch our status for the next promo.'}
 else if(now<START&&!(prev&&prev.c)){go.disabled=true;go.textContent='OPENS 25 DECEMBER';
